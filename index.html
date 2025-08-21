@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoRS - Cidades Inteligentes e Sustentáveis</title>
+  <style>
+    /* === CSS do site === */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f0fdf4;
+      color: #2e2e2e;
+    }
+
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #a5d6a7;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 10px;
+    }
+
+    nav a {
+      color: #1b5e20;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 30px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    h2 {
+      color: #2e7d32;
+    }
+
+    footer {
+      background-color: #2e7d32;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li::before {
+      content: "✅ ";
+      color: green;
+    }
+
+    .formulario input, .formulario textarea, .formulario button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .formulario button {
+      background-color: #2e7d32;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .formulario button:hover {
+      background-color: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <h1>🌱 EcoRS</h1>
+    <p>Conectando tecnologia, sustentabilidade e o futuro do Rio Grande do Sul</p>
+  </header>
+
+  <!-- Navegação -->
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#sustentavel">Dicas Sustentáveis</a>
+    <a href="#cidades">Cidades Inteligentes</a>
+    <a href="#escolas">Projetos Escolares</a>
+    <a href="#participar">Participe</a>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <main>
+
+    <!-- Sobre -->
+    <section id="sobre">
+      <h2>🌎 Sobre o Projeto EcoRS</h2>
+      <p>O EcoRS é um site criado para mostrar como a tecnologia pode transformar as cidades do Rio Grande do Sul em lugares mais inteligentes, sustentáveis e conectados com o meio ambiente.</p>
+      <p>Nosso objetivo é inspirar pessoas, escolas e governos a adotar soluções tecnológicas simples e eficientes que promovam qualidade de vida e proteção ambiental.</p>
+    </section>
+
+    <!-- Dicas Sustentáveis -->
+    <section id="sustentavel">
+      <h2>💡 Dicas Sustentáveis</h2>
+      <ul>
+        <li>Use sensores de presença para economizar energia elétrica.</li>
+        <li>Instale cisternas para captar água da chuva.</li>
+        <li>Separe corretamente o lixo e participe da coleta seletiva.</li>
+        <li>Use transportes alternativos como bicicleta ou carona solidária.</li>
+        <li>Plante árvores e ajude a cuidar de praças e áreas verdes.</li>
+      </ul>
+    </section>
+
+    <!-- Cidades Inteligentes -->
+    <section id="cidades">
+      <h2>🏙️ O que são Cidades Inteligentes?</h2>
+      <p>São cidades que usam a tecnologia para melhorar a vida das pessoas e reduzir os impactos ambientais. No RS, algumas ações já estão sendo implementadas:</p>
+      <ul>
+        <li>Iluminação pública com LED e controle remoto.</li>
+        <li>Aviso de ônibus em tempo real por aplicativo.</li>
+        <li>Sensores para detectar vazamentos de água.</li>
+        <li>Monitoramento de qualidade do ar e ruído urbano.</li>
+      </ul>
+    </section>
+
+    <!-- Projetos Escolares -->
+    <section id="escolas">
+      <h2>🏫 Projetos Sustentáveis nas Escolas</h2>
+      <p>As escolas são grandes aliadas na construção de cidades mais conscientes. Veja algumas ideias:</p>
+      <ul>
+        <li>Horta escolar com irrigação sustentável.</li>
+        <li>Coleta de tampinhas e óleo de cozinha usado.</li>
+        <li>Feiras de troca de livros e roupas.</li>
+        <li>Instalação de painéis solares em escolas públicas.</li>
+      </ul>
+    </section>
+
+    <!-- Participar -->
+    <section id="participar">
+      <h2>📩 Envie sua ideia sustentável</h2>
+      <p>Você tem uma sugestão para tornar sua cidade mais inteligente e ecológica? Escreva abaixo!</p>
+      <form class="formulario" onsubmit="enviarFormulario(event)">
+        <input type="text" id="nome" placeholder="Seu nome" required />
+        <textarea id="mensagem" rows="4" placeholder="Sua ideia sustentável" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="resposta"></p>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2025 EcoRS - Projeto de Feira de Ciências | Desenvolvido por Estudantes do RS</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function enviarFormulario(event) {
+      event.preventDefault();
+      const nome = document.getElementById("nome").value;
+      const mensagem = document.getElementById("mensagem").value;
+      const resposta = document.getElementById("resposta");
+
+      if (nome && mensagem) {
+        resposta.innerHTML = `Obrigado, <strong>${nome}</strong>! Sua ideia foi enviada com sucesso.`;
+        document.getElementById("nome").value = "";
+        document.getElementById("mensagem").value = "";
+      }
+    }
+  </script>
+</body>
+</html>
